@@ -14,6 +14,7 @@ import {
 import { Build, Visibility, VisibilityOff } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import banner from '../assets/img/banner.jpg';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -45,10 +46,23 @@ export const Login: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        backgroundImage: `url(${banner})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
       }}
     >
-      <Card sx={{ maxWidth: 400, width: '100%', m: 2 }}>
+      <Card 
+        sx={{ 
+          maxWidth: 400, 
+          width: '100%', 
+          m: 2,
+          backgroundColor: 'rgba(255, 255, 255, 0.5)',   // transparencia suave
+          backdropFilter: 'blur(6px)',                   // efecto glass
+          boxShadow: '0 8px 32px rgba(0,0,0,0.3)',       // sombra elegante
+          borderRadius: 3,
+        }}
+      >
         <CardContent sx={{ p: 4 }}>
           <Box sx={{ textAlign: 'center', mb: 3 }}>
             <Box
